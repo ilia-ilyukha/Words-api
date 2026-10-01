@@ -22,6 +22,7 @@ Route::group(['prefix' => 'words'], function () {
     Route::post('/', [WordController::class, 'store'])->name('words.store');;
 
     Route::get('/capitals', [WordController::class, 'getCapitals']);
+    Route::get('/levels', [WordController::class, 'getLevels']);
     Route::get('/{id}', [WordController::class, 'show']);
 
     Route::apiResource('sentences', SentenceController::class);
@@ -50,3 +51,7 @@ Route::post('/generateSentence', [WordController::class, 'generateSentence'])->n
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
+
+Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
+    return $request->user();
+});

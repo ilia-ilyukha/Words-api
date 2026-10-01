@@ -14,7 +14,7 @@ class Word extends Model
     use HasFactory;
 
     public $timestamps = false;
-    protected $fillable = ['DE', 'RU', 'words_capital_id'];
+    protected $fillable = ['DE', 'RU', 'words_capital_id', 'level_id'];
 
     public function scopeFilter(Builder $builder, QueryFilter $filters)
     {

@@ -51,6 +51,19 @@ class WordController extends ApiController
     }
 
     /**
+     * Get all levels.
+     */
+    public function getLevels()
+    {
+        return Word::query()
+            ->join('levels', 'words.level_id', '=', 'levels.id')
+            ->select('levels.id','levels.description')
+            ->distinct()
+            ->orderByDesc('levels.id')
+            ->get();
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show($id)
@@ -89,7 +102,8 @@ class WordController extends ApiController
     public function downloadPdf(WordFilter $filters, Request $request)
     {
         $request->validate([
-            'filter.capital' => 'sometimes|integer'
+            'filter.capital' => 'sometimes|integer',
+            'filter.level' => 'sometimes|integer'
         ]);
         $selectedColums = [
             'DE',
@@ -99,17 +113,18 @@ class WordController extends ApiController
         $words = Word::filter($filters)->with(['sentences' => function ($q) {
             $q->limit(1);
         }])
-        ->orderBy('id')
-        ->get();
+            ->orderBy('id')
+            ->get();
 
         $pdf = Pdf::loadView('pdf.pdf_words', [
             'items' => WordResource::collection($words),
             'capital' => $request->filter['capital'], // TODO: Add validation ???
+            'level' => $request->filter['level'],
             'selectedColums' => $selectedColums,
             'fontSize' => 13 + (5 - count($selectedColums)) // Adjust font size based on the number of columns
         ]);
 
-        return $pdf->download('words_' . $request->filter['capital'] . '.pdf');
+        return $pdf->download('words_' . $request->filter['capital'] . '_level_' . $request->filter['level'] . '.pdf');
     }
 
 

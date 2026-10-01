@@ -35,6 +35,7 @@ class WordService
                     'DE' => $wordData['de'] ?? null,
                     'RU' => $wordData['ru'] ?? null,
                     'words_capital_id' => (int)$xmlData['@words_capital'] ?? 0,
+                    'level_id' => $xmlData['@level_id'] ?? null,
                 ]);
 
                 $words[] = $this->store($storeWordRequest);
@@ -53,6 +54,7 @@ class WordService
             'DE' => $request->input('DE'),
             'RU' => $request->input('RU'),
             'words_capital_id' => $request->input('words_capital_id') ?? 0,
+            'level_id' => $request->input('level_id') ?? null,
         ]));
         // return new WordResource(Word::create($request->mappedAttributes()));
     }

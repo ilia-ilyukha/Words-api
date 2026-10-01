@@ -35,6 +35,7 @@ class StoreWordRequest extends FormRequest
             'DE' => 'DE',
             'RU' => 'RU',
             'words_capital' => 'words_capital_id',
+            'level_id' => 'level_id',
         ], $otherAttributes);
 
         $attributesToUpdate = [];

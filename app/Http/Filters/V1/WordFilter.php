@@ -16,6 +16,10 @@ class WordFilter extends QueryFilter {
         return $this->builder->limit($value);
     }
 
+    public function level($value){
+        return $this->builder->where('level_id', $value);
+    }
+
     public function sentences(){
         return $this->builder->with('sentences');
     }
