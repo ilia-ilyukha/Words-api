@@ -20,7 +20,6 @@ final class Abilities{
     public const DeleteUser = 'user:delete';
 
     public static function getAbilities(User $user) {
-        // don't asign '*'
         if ($user->is_manager) {
             return [
                 self::CreateTicket,

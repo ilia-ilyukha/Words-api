@@ -27,6 +27,11 @@ class ApiController extends Controller
     }
 
     public function isAble($ability, $targetModel) {
-        return Gate::authorize($ability, $targetModel);
+        try {
+            Gate::authorize($ability, $targetModel);
+            return true;
+        } catch (\Illuminate\Auth\Access\AuthorizationException $ex) {
+            return false;
+        }
     }
 }

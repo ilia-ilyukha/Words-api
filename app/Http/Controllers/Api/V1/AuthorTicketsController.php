@@ -18,7 +18,7 @@ class AuthorTicketsController extends ApiController
 {
     protected $policyClass = TicketPolicy::class;
 
-    public function index($author_id, TicketFilter $filters)
+    public function index(int $author_id, TicketFilter $filters)
     {
         $tickets = Ticket::where('user_id', $author_id)
             ->filter($filters)

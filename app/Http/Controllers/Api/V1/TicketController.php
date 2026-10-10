@@ -31,77 +31,58 @@ class TicketController extends ApiController
      */
     public function store(StoreTicketRequest $request)
     {
-        try {
-            //policy
-            $this->isAble('store', Ticket::class);
-
+        //policy
+        if ($this->isAble('store', Ticket::class)) {
             return new TicketResource(Ticket::create($request->mappedAttributes()));
-        } catch (AuthorizationException $ex) {
-            return $this->error(
-                'You are not authorize to update this resource',
-                401
-            );
         }
+
+        return $this->notAuthorized('You are not authorized to create tickets');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show($ticket_id)
+    public function show(Ticket $ticket)
     {
-        try {
-            $ticket = Ticket::findOrFail($ticket_id);
-
-            if ($this->include('author')) {
-                return new TicketResource($ticket->load('user'));
-            }
-
-            return new TicketResource($ticket);
-        } catch (ModelNotFoundException $exception) {
-            return $this->error('Ticket cannot be found', 404);
+        if ($this->include('author')) {
+            return new TicketResource($ticket->load('user'));
         }
+
+        return new TicketResource($ticket);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateTicketRequest $request, $ticket_id)
+    public function update(UpdateTicketRequest $request, Ticket $ticket)
     {
         // PATCH
-         try {
-            $ticket = Ticket::findOrFail($ticket_id); 
+        try {
+            if ($this->isAble('update', $ticket)) {
+                $ticket->update($request->mappedAttributes());
 
-            // policy
-            $this->isAble('update', $ticket);
-
-            $ticket->update($request->mappedAttributes());
-
-            return new TicketResource($ticket);
+                return new TicketResource($ticket);
+            }
+            return $this->notAuthorized('You are not authorized to update this resource');
         } catch (ModelNotFoundException $exception) {
             return $this->ok(
                 'Ticket not found',
                 ['error' => 'The provided ticket id does not exists']
             );
-        } catch (AuthorizationException $ex) {
-            return $this->error(
-                'You are not authorize to update this resource',
-                401
-            );
         }
     }
 
-    public function replace(ReplaceTicketRequest $request, $ticket_id)
+    public function replace(ReplaceTicketRequest $request, Ticket $ticket)
     {
         // PUT
         try {
-            $ticket = Ticket::findOrFail($ticket_id);
+            if ($this->isAble('replace', $ticket)) {
+                $ticket->update($request->mappedAttributes());
 
-            // policy
-            $this->isAble('replace', $ticket);
-            
-            $ticket->update($request->mappedAttributes());
+                return new TicketResource($ticket);
+            }
 
-            return new TicketResource($ticket);
+            return $this->notAuthorized('You are not authorized to update this resource');
         } catch (ModelNotFoundException $exception) {
             return $this->ok(
                 'Ticket not found',
@@ -116,19 +97,15 @@ class TicketController extends ApiController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($ticket_id)
+    public function destroy(Ticket $ticket)
     {
-        try {
-            $ticket = Ticket::findOrFail($ticket_id);
-
-            // policy
-            $this->isAble('delete', $ticket);
-
+        // policy
+        if ($this->isAble('delete', $ticket)) {
             $ticket->delete();
 
-            return $this->ok('Ticket successfully delleted');
-        } catch (ModelNotFoundException $exception) {
-            return $this->error('Ticket not found', 404);
+            return $this->ok('Ticket successfully deleted');
         }
+
+        return $this->notAuthorized('You are not authorized to delete this resource');
     }
 }
