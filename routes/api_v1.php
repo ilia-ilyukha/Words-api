@@ -25,18 +25,19 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
-});
 
+    Route::patch('words/{word}', [WordController::class, 'update']);
+    Route::group(['prefix' => 'admin'], function () {
+        Route::group(['prefix' => 'words'], function () {
+            // Route::get('/', [WordController::class, 'index']);
+            // Route::post('/', [WordController::class, 'store'])->name('words.store');;
 
-Route::group(['prefix' => 'admin'], function () {
-    Route::group(['prefix' => 'words'], function () {
-        // Route::get('/', [WordController::class, 'index']);
-        // Route::post('/', [WordController::class, 'store'])->name('words.store');;
+            Route::get('/capitals', [WordController::class, 'getCapitals']);
+            Route::get('/levels', [WordController::class, 'getLevels']);
+            // Route::get('/{id}', [WordController::class, 'show']);
 
-        Route::get('/capitals', [WordController::class, 'getCapitals']);
-        Route::get('/levels', [WordController::class, 'getLevels']);
-        // Route::get('/{id}', [WordController::class, 'show']);
+            // Route::apiResource('sentences', SentenceController::class);
 
-        // Route::apiResource('sentences', SentenceController::class);
+        });
     });
 });

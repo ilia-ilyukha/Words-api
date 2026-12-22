@@ -26,11 +26,8 @@ class WordService
         $results = DB::transaction(function () use ($xmlData) {
             $words = [];
 
-            if (isset($xmlData['words']['word']) && !is_array($xmlData['words']['word'])) {
-                $xmlData['words']['word'] = [$xmlData['words']['word']]; // Wrap single word in an array
-            }
 
-            foreach ($xmlData['words']['word'] as $wordData) {
+            foreach ($xmlData['words'] as $wordData) {
                 $storeWordRequest = new StoreWordRequest([
                     'DE' => $wordData['de'] ?? null,
                     'RU' => $wordData['ru'] ?? null,

@@ -22,7 +22,7 @@ class WordResource extends JsonResource
                 'DE' => $this->DE,
                 'RU' => $this->RU,
                 'words_capital_id' => $this->words_capital_id,
-                'level_id' => $this->level_id,
+                'level_id' => $this->level_id ?? null,
 
                 'sentences' => SentenceResource::collection(
                     $this->whenLoaded('sentences')

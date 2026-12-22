@@ -10,6 +10,11 @@ final class Abilities{
     public const ReplaceTicket = 'ticket:replace';
     public const DeleteTicket = 'ticket:delete';
 
+    public const CreateWord = 'word:create';
+    public const UpdateWord = 'word:update';
+    public const ReplaceWord = 'word:replace';
+    public const DeleteWord = 'word:delete';
+
     public const CreateOwnTicket = 'ticket:own:create';
     public const UpdateOwnTicket = 'ticket:own:update';
     public const DeleteOwnTicket = 'ticket:own:delete';
@@ -30,6 +35,10 @@ final class Abilities{
                 self::UpdateUser,
                 self::ReplaceUser,
                 self::DeleteUser,
+                self::CreateWord,
+                self::UpdateWord,
+                self::ReplaceWord,
+                self::DeleteWord
             ];
         } else {
             return [

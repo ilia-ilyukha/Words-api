@@ -31,6 +31,7 @@ class FileProcessorDispatcher
     public function process(UploadedFile $file): array
     {
         $processor = $this->getProcessorForFile($file);
+
         return $processor->process($file);
     }
 }
